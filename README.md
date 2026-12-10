@@ -1,0 +1,2 @@
+# GalaxyWatch
+Ogame galaxy watcher
