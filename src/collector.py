@@ -4,6 +4,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from urllib.parse import urlparse
 import xml.etree.ElementTree as ET
+import time
 
 TYPES = {0:'total',1:'economy',2:'research',3:'military',4:'destroyed',6:'lost',7:'lifeform'}
 
@@ -14,22 +15,76 @@ def parse_xml(payload):
         if {'id','score','position'} <= p.attrib.keys():
             rows[int(p.attrib['id'])] = [int(p.attrib['score']),int(p.attrib['position'])]
     return root.attrib.get('timestamp'),rows
-
+ 
 def collect(session, base_url):
+ 
     url = urlparse(base_url)
-    if url.scheme != 'https' or not url.hostname or not url.hostname.endswith('.ogame.gameforge.com'):
+ 
+    if (
+        url.scheme != 'https'
+        or not url.hostname
+        or not url.hostname.endswith('.ogame.gameforge.com')
+    ):
         raise ValueError('Invalid Gameforge host')
-    result, times = {}, {}
+ 
+    result = {}
+    times = {}
+ 
+    print(
+        f"Starting collection: {base_url}",
+        flush=True
+    )
+ 
     for code, label in TYPES.items():
-        response = session.get(base_url.rstrip('/')+'/api/highscore.xml',params={'category':1,'type':code},timeout=(10,60))
+ 
+        start = time.perf_counter()
+ 
+        print(
+            f"Downloading type={code} ({label})...",
+            flush=True
+        )
+ 
+        response = session.get(
+            base_url.rstrip('/') + '/api/highscore.xml',
+            params={
+                'category': 1,
+                'type': code
+            },
+            timeout=(10, 60)
+        )
+ 
         response.raise_for_status()
+ 
         stamp, rows = parse_xml(response.content)
+ 
         if not rows:
-            raise ValueError(f'Empty category {code}')
+            raise ValueError(
+                f'Empty category {code}'
+            )
+ 
         times[str(code)] = stamp
+ 
         for player_id, pair in rows.items():
-            result.setdefault(player_id,{})[label] = pair
-    return result,times
+            result.setdefault(
+                player_id, {}
+            )[label] = pair
+ 
+        elapsed = time.perf_counter() - start
+ 
+        print(
+            f"Completed type={code}: "
+            f"{len(rows)} players "
+            f"in {elapsed:.2f}s",
+            flush=True
+        )
+ 
+    print(
+        f"All downloads completed: "
+        f"{len(result)} unique players",
+        flush=True
+    )
+ 
+    return result, times
 
 def persist(conn, universe, slot, data, times):
     with conn.transaction():
