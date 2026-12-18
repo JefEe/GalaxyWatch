@@ -87,22 +87,268 @@ def collect(session, base_url):
     return result, times
 
 def persist(conn, universe, slot, data, times):
+
+    import time
+    from psycopg.types.json import Jsonb
+
+    start = time.perf_counter()
+
+    universe_id = universe["id"]
+
+    print(
+        f"[{universe_id}] Starting database persistence "
+        f"for {len(data)} players",
+        flush=True
+    )
+
     with conn.transaction():
+
         with conn.cursor() as cur:
-            cur.execute('INSERT INTO universes(id,name,base_url) VALUES (%s,%s,%s) ON CONFLICT(id) DO UPDATE SET name=excluded.name,base_url=excluded.base_url',(universe['id'],universe['name'],universe['base_url']))
-            cur.execute('SELECT 1 FROM runs WHERE universe_id=%s AND slot=%s',(universe['id'],slot))
+
+            # -----------------------------------------
+            # 1. Register universe
+            # -----------------------------------------
+
+            cur.execute("""
+                INSERT INTO universes (
+                    id,
+                    name,
+                    base_url
+                )
+                VALUES (%s, %s, %s)
+
+                ON CONFLICT (id)
+                DO UPDATE SET
+                    name = EXCLUDED.name,
+                    base_url = EXCLUDED.base_url
+            """, (
+                universe_id,
+                universe["name"],
+                universe["base_url"]
+            ))
+
+            # -----------------------------------------
+            # 2. Prevent duplicate hourly collection
+            # -----------------------------------------
+
+            cur.execute("""
+                SELECT id
+                FROM runs
+                WHERE universe_id = %s
+                  AND slot = %s
+            """, (
+                universe_id,
+                slot
+            ))
+
             if cur.fetchone():
+
+                print(
+                    f"[{universe_id}] "
+                    f"Collection already exists",
+                    flush=True
+                )
+
                 return 0
-            cur.execute('SELECT DISTINCT ON (player_id) player_id,scores FROM history WHERE universe_id=%s ORDER BY player_id,slot DESC',(universe['id'],))
-            previous = dict(cur.fetchall())
-            changed = [(pid,stats) for pid,stats in data.items() if previous.get(pid)!=stats]
-            cur.execute('INSERT INTO runs(universe_id,slot,source_times,player_count,changed_count) VALUES (%s,%s,%s::jsonb,%s,%s) RETURNING id',(universe['id'],slot,json.dumps(times),len(data),len(changed)))
-            run_id=cur.fetchone()[0]
-            for pid in data:
-                cur.execute('INSERT INTO players(universe_id,player_id,last_seen) VALUES (%s,%s,%s) ON CONFLICT(universe_id,player_id) DO UPDATE SET last_seen=excluded.last_seen',(universe['id'],pid,slot))
-            for pid,stats in changed:
-                cur.execute('INSERT INTO history(universe_id,player_id,slot,run_id,scores) VALUES (%s,%s,%s,%s,%s::jsonb)',(universe['id'],pid,slot,run_id,json.dumps(stats)))
-    return len(changed)
+
+            # -----------------------------------------
+            # 3. Create temporary staging table
+            # -----------------------------------------
+
+            cur.execute("""
+                CREATE TEMP TABLE staging_players (
+                    player_id BIGINT PRIMARY KEY,
+                    scores JSONB NOT NULL
+                ) ON COMMIT DROP
+            """)
+
+            # -----------------------------------------
+            # 4. Bulk upload using PostgreSQL COPY
+            # -----------------------------------------
+
+            copy_start = time.perf_counter()
+
+            with cur.copy("""
+                COPY staging_players (
+                    player_id,
+                    scores
+                )
+                FROM STDIN
+            """) as copy:
+
+                for player_id, scores in data.items():
+
+                    copy.write_row((
+                        player_id,
+                        Jsonb(scores)
+                    ))
+
+            print(
+                f"[{universe_id}] COPY completed: "
+                f"{len(data)} players in "
+                f"{time.perf_counter() - copy_start:.2f}s",
+                flush=True
+            )
+
+            # -----------------------------------------
+            # 5. Bulk upsert players
+            # -----------------------------------------
+
+            cur.execute("""
+                INSERT INTO players (
+                    universe_id,
+                    player_id,
+                    last_seen
+                )
+
+                SELECT
+                    %s,
+                    player_id,
+                    %s
+                FROM staging_players
+
+                ON CONFLICT (
+                    universe_id,
+                    player_id
+                )
+
+                DO UPDATE SET
+                    last_seen = EXCLUDED.last_seen
+            """, (
+                universe_id,
+                slot
+            ))
+
+            print(
+                f"[{universe_id}] "
+                f"Player records updated",
+                flush=True
+            )
+
+            # -----------------------------------------
+            # 6. Identify changed players
+            # -----------------------------------------
+
+            cur.execute("""
+                CREATE TEMP TABLE staging_changes
+                ON COMMIT DROP
+                AS
+
+                SELECT
+                    s.player_id,
+                    s.scores
+
+                FROM staging_players s
+
+                LEFT JOIN LATERAL (
+
+                    SELECT h.scores
+
+                    FROM history h
+
+                    WHERE h.universe_id = %s
+                      AND h.player_id = s.player_id
+
+                    ORDER BY h.slot DESC
+
+                    LIMIT 1
+
+                ) previous ON TRUE
+
+                WHERE previous.scores IS DISTINCT FROM s.scores
+            """, (
+                universe_id,
+            ))
+
+            cur.execute("""
+                SELECT COUNT(*)
+                FROM staging_changes
+            """)
+
+            changed_count = cur.fetchone()[0]
+
+            print(
+                f"[{universe_id}] "
+                f"Changed players: {changed_count}",
+                flush=True
+            )
+
+            # -----------------------------------------
+            # 7. Register collection run
+            # -----------------------------------------
+
+            cur.execute("""
+                INSERT INTO runs (
+                    universe_id,
+                    slot,
+                    source_times,
+                    player_count,
+                    changed_count
+                )
+
+                VALUES (
+                    %s,
+                    %s,
+                    %s,
+                    %s,
+                    %s
+                )
+
+                RETURNING id
+            """, (
+                universe_id,
+                slot,
+                Jsonb(times),
+                len(data),
+                changed_count
+            ))
+
+            run_id = cur.fetchone()[0]
+
+            # -----------------------------------------
+            # 8. Bulk insert changed history
+            # -----------------------------------------
+
+            cur.execute("""
+                INSERT INTO history (
+                    universe_id,
+                    player_id,
+                    slot,
+                    run_id,
+                    scores
+                )
+
+                SELECT
+                    %s,
+                    player_id,
+                    %s,
+                    %s,
+                    scores
+
+                FROM staging_changes
+            """, (
+                universe_id,
+                slot,
+                run_id
+            ))
+
+            print(
+                f"[{universe_id}] "
+                f"Historical records inserted",
+                flush=True
+            )
+
+    # Transaction committed successfully
+
+    elapsed = time.perf_counter() - start
+
+    print(
+        f"[{universe_id}] "
+        f"Persistence completed in {elapsed:.2f}s",
+        flush=True
+    )
+
+    return changed_count
 
 def main():
     import psycopg
