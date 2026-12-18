@@ -6,7 +6,7 @@ from urllib.parse import urlparse
 import xml.etree.ElementTree as ET
 import time
 
-TYPES = {0:'total',1:'economy',2:'research',3:'military',4:'destroyed',6:'lost',7:'lifeform'}
+TYPES = {0:'total',1:'economy',2:'research',3:'military',6:'destroyed',4:'lost',8:'lifeform'}
 
 def parse_xml(payload):
     root = ET.fromstring(payload)
