@@ -1,218 +1,379 @@
 import json
-import logging
 import os
-import time
-import xml.etree.ElementTree as ET
 from datetime import datetime, timezone
 from pathlib import Path
 from urllib.parse import urlparse
+import xml.etree.ElementTree as ET
+import time
 
-import psycopg
-import requests
-from psycopg.types.json import Jsonb
+TYPES = {0:'total',1:'economy',2:'research',3:'military',4:'destroyed',6:'lost',7:'lifeform'}
 
-TYPES = {0: 'total', 1: 'economy', 2: 'research', 3: 'military',
-         4: 'destroyed', 6: 'lost', 7: 'lifeform'}
-LOG = logging.getLogger('GalaxyWatch')
-
-
-def validate_url(base_url):
-    parsed = urlparse(base_url)
-    if (parsed.scheme != 'https' or not parsed.hostname
-            or not parsed.hostname.endswith('.ogame.gameforge.com')
-            or parsed.username or parsed.password or parsed.port
-            or parsed.path not in ('', '/') or parsed.query or parsed.fragment):
-        raise ValueError(f'Invalid OGame server URL: {base_url}')
-
-
-def request_xml(session, url, **kwargs):
-    response = session.get(url, timeout=(10, 30), **kwargs)
-    response.raise_for_status()
-    return ET.fromstring(response.content)
+def parse_xml(payload):
+    root = ET.fromstring(payload)
+    rows = {}
+    for p in root.iter('player'):
+        if {'id','score','position'} <= p.attrib.keys():
+            rows[int(p.attrib['id'])] = [int(p.attrib['score']),int(p.attrib['position'])]
+    return root.attrib.get('timestamp'),rows
 
 
 def collect(session, base_url):
-    validate_url(base_url)
-    scores, source_times = {}, {}
+
+    url = urlparse(base_url)
+
+    if (
+        url.scheme != 'https'
+        or not url.hostname
+        or not url.hostname.endswith('.ogame.gameforge.com')
+    ):
+        raise ValueError('Invalid Gameforge host')
+
+    result = {}
+    times = {}
+
+    print(
+        f"Starting collection: {base_url}",
+        flush=True
+    )
+
     for code, label in TYPES.items():
-        started = time.perf_counter()
-        root = request_xml(session, base_url.rstrip('/') + '/api/highscore.xml',
-                           params={'category': 1, 'type': code})
-        rows = 0
-        for player in root.iter('player'):
-            a = player.attrib
-            if {'id', 'score', 'position'} <= a.keys():
-                scores.setdefault(int(a['id']), {})[label] = [int(a['score']), int(a['position'])]
-                rows += 1
+
+        start = time.perf_counter()
+
+        print(
+            f"Downloading type={code} ({label})...",
+            flush=True
+        )
+
+        response = session.get(
+            base_url.rstrip('/') + '/api/highscore.xml',
+            params={
+                'category': 1,
+                'type': code
+            },
+            timeout=(10, 60)
+        )
+
+        response.raise_for_status()
+
+        stamp, rows = parse_xml(response.content)
+
         if not rows:
-            raise ValueError(f'Empty highscore type={code} from {base_url}')
-        source_times[str(code)] = root.attrib.get('timestamp')
-        LOG.info('type=%s %s: %s players in %.2fs', code, label, rows,
-                 time.perf_counter() - started)
-    return scores, source_times
+            raise ValueError(
+                f'Empty category {code}'
+            )
 
+        times[str(code)] = stamp
 
-def collect_players(session, base_url):
-    validate_url(base_url)
-    root = request_xml(session, base_url.rstrip('/') + '/api/players.xml')
-    players = {}
-    for element in root.iter('player'):
-        a = element.attrib
-        if 'id' not in a:
-            continue
-        alliance = a.get('alliance')
-        players[int(a['id'])] = {
-            'name': a.get('name'),
-            'alliance_id': int(alliance) if alliance else None,
-            'status': a.get('status'),
-        }
-    if not players:
-        raise ValueError(f'Empty players.xml from {base_url}')
-    LOG.info('players.xml: %s identities', len(players))
-    return players
+        for player_id, pair in rows.items():
+            result.setdefault(
+                player_id, {}
+            )[label] = pair
 
+        elapsed = time.perf_counter() - start
 
-def initialize_database(conn):
-    # Existing schema is retained, including its current indexes and constraints.
-    schema = Path('sql/schema.sql').read_text(encoding='utf-8')
+        print(
+            f"Completed type={code}: "
+            f"{len(rows)} players "
+            f"in {elapsed:.2f}s",
+            flush=True
+        )
+
+    print(
+        f"All downloads completed: "
+        f"{len(result)} unique players",
+        flush=True
+    )
+
+    return result, times
+
+def persist(conn, universe, slot, data, times):
+
+    import time
+    from psycopg.types.json import Jsonb
+
+    start = time.perf_counter()
+
+    universe_id = universe["id"]
+
+    print(
+        f"[{universe_id}] Starting database persistence "
+        f"for {len(data)} players",
+        flush=True
+    )
+
     with conn.transaction():
-        conn.execute(schema)
-        conn.execute('ALTER TABLE players ADD COLUMN IF NOT EXISTS player_name TEXT')
-        conn.execute('ALTER TABLE players ADD COLUMN IF NOT EXISTS alliance_id BIGINT')
-        conn.execute('ALTER TABLE players ADD COLUMN IF NOT EXISTS status TEXT')
-        conn.execute('''CREATE TABLE IF NOT EXISTS player_identity_history (
-            universe_id TEXT NOT NULL,
-            player_id BIGINT NOT NULL,
-            changed_at TIMESTAMPTZ NOT NULL,
-            player_name TEXT,
-            alliance_id BIGINT,
-            status TEXT,
-            PRIMARY KEY (universe_id, player_id, changed_at),
-            FOREIGN KEY (universe_id, player_id)
-                REFERENCES players(universe_id, player_id)
-        )''')
-        conn.execute('''CREATE INDEX IF NOT EXISTS identity_history_latest
-            ON player_identity_history(universe_id, player_id, changed_at DESC)''')
-    LOG.info('Database schema ready')
 
-
-def persist(conn, universe, slot, scores, source_times, player_info):
-    """Stage via COPY, then set-based upserts and change-only history in one transaction."""
-    started = time.perf_counter()
-    uid = universe['id']
-    with conn.transaction():
         with conn.cursor() as cur:
-            cur.execute('''INSERT INTO universes(id, name, base_url)
-                VALUES (%s,%s,%s) ON CONFLICT(id) DO UPDATE SET
-                name=EXCLUDED.name, base_url=EXCLUDED.base_url''',
-                (uid, universe['name'], universe['base_url']))
-            # Idempotent for workflow retries in the same UTC hour.
-            cur.execute('SELECT id FROM runs WHERE universe_id=%s AND slot=%s', (uid, slot))
+
+            # -----------------------------------------
+            # 1. Register universe
+            # -----------------------------------------
+
+            cur.execute("""
+                INSERT INTO universes (
+                    id,
+                    name,
+                    base_url
+                )
+                VALUES (%s, %s, %s)
+
+                ON CONFLICT (id)
+                DO UPDATE SET
+                    name = EXCLUDED.name,
+                    base_url = EXCLUDED.base_url
+            """, (
+                universe_id,
+                universe["name"],
+                universe["base_url"]
+            ))
+
+            # -----------------------------------------
+            # 2. Prevent duplicate hourly collection
+            # -----------------------------------------
+
+            cur.execute("""
+                SELECT id
+                FROM runs
+                WHERE universe_id = %s
+                  AND slot = %s
+            """, (
+                universe_id,
+                slot
+            ))
+
             if cur.fetchone():
-                LOG.info('%s: already collected this UTC hour', uid)
+
+                print(
+                    f"[{universe_id}] "
+                    f"Collection already exists",
+                    flush=True
+                )
+
                 return 0
 
-            cur.execute('''CREATE TEMP TABLE gw_stage (
-                player_id BIGINT PRIMARY KEY, scores JSONB NOT NULL,
-                player_name TEXT, alliance_id BIGINT, status TEXT,
-                has_identity BOOLEAN NOT NULL
-            ) ON COMMIT DROP''')
-            with cur.copy('''COPY gw_stage
-                (player_id,scores,player_name,alliance_id,status,has_identity)
-                FROM STDIN''') as copy:
-                for pid, values in scores.items():
-                    info = player_info.get(pid)
-                    copy.write_row((pid, Jsonb(values),
-                                    info.get('name') if info else None,
-                                    info.get('alliance_id') if info else None,
-                                    info.get('status') if info else None,
-                                    info is not None))
-            LOG.info('%s: staged %s players in %.2fs', uid, len(scores),
-                     time.perf_counter() - started)
+            # -----------------------------------------
+            # 3. Create temporary staging table
+            # -----------------------------------------
 
-            # Detect identity changes BEFORE overwriting current player details.
-            cur.execute('''CREATE TEMP TABLE gw_identity_changes ON COMMIT DROP AS
-                SELECT s.player_id,s.player_name,s.alliance_id,s.status
-                FROM gw_stage s
-                LEFT JOIN players p ON p.universe_id=%s AND p.player_id=s.player_id
-                WHERE s.has_identity AND s.player_name IS NOT NULL
-                  AND (p.player_id IS NULL OR
-                    ROW(p.player_name,p.alliance_id,p.status) IS DISTINCT FROM
-                    ROW(s.player_name,s.alliance_id,s.status))''', (uid,))
+            cur.execute("""
+                CREATE TEMP TABLE staging_players (
+                    player_id BIGINT PRIMARY KEY,
+                    scores JSONB NOT NULL
+                ) ON COMMIT DROP
+            """)
 
-            cur.execute('''INSERT INTO players
-                (universe_id,player_id,last_seen,player_name,alliance_id,status)
-                SELECT %s,player_id,%s,player_name,alliance_id,status FROM gw_stage
-                ON CONFLICT(universe_id,player_id) DO UPDATE SET
-                    last_seen=EXCLUDED.last_seen,
-                    player_name=CASE WHEN
-                        (SELECT has_identity FROM gw_stage s
-                         WHERE s.player_id=EXCLUDED.player_id)
-                        THEN EXCLUDED.player_name ELSE players.player_name END,
-                    alliance_id=CASE WHEN
-                        (SELECT has_identity FROM gw_stage s
-                         WHERE s.player_id=EXCLUDED.player_id)
-                        THEN EXCLUDED.alliance_id ELSE players.alliance_id END,
-                    status=CASE WHEN
-                        (SELECT has_identity FROM gw_stage s
-                         WHERE s.player_id=EXCLUDED.player_id)
-                        THEN EXCLUDED.status ELSE players.status END''', (uid, slot))
+            # -----------------------------------------
+            # 4. Bulk upload using PostgreSQL COPY
+            # -----------------------------------------
 
-            cur.execute('''CREATE TEMP TABLE gw_score_changes ON COMMIT DROP AS
-                SELECT s.player_id,s.scores FROM gw_stage s
+            copy_start = time.perf_counter()
+
+            with cur.copy("""
+                COPY staging_players (
+                    player_id,
+                    scores
+                )
+                FROM STDIN
+            """) as copy:
+
+                for player_id, scores in data.items():
+
+                    copy.write_row((
+                        player_id,
+                        Jsonb(scores)
+                    ))
+
+            print(
+                f"[{universe_id}] COPY completed: "
+                f"{len(data)} players in "
+                f"{time.perf_counter() - copy_start:.2f}s",
+                flush=True
+            )
+
+            # -----------------------------------------
+            # 5. Bulk upsert players
+            # -----------------------------------------
+
+            cur.execute("""
+                INSERT INTO players (
+                    universe_id,
+                    player_id,
+                    last_seen
+                )
+
+                SELECT
+                    %s,
+                    player_id,
+                    %s
+                FROM staging_players
+
+                ON CONFLICT (
+                    universe_id,
+                    player_id
+                )
+
+                DO UPDATE SET
+                    last_seen = EXCLUDED.last_seen
+            """, (
+                universe_id,
+                slot
+            ))
+
+            print(
+                f"[{universe_id}] "
+                f"Player records updated",
+                flush=True
+            )
+
+            # -----------------------------------------
+            # 6. Identify changed players
+            # -----------------------------------------
+
+            cur.execute("""
+                CREATE TEMP TABLE staging_changes
+                ON COMMIT DROP
+                AS
+
+                SELECT
+                    s.player_id,
+                    s.scores
+
+                FROM staging_players s
+
                 LEFT JOIN LATERAL (
-                    SELECT h.scores FROM history h
-                    WHERE h.universe_id=%s AND h.player_id=s.player_id
-                    ORDER BY h.slot DESC LIMIT 1
-                ) prev ON TRUE
-                WHERE prev.scores IS DISTINCT FROM s.scores''', (uid,))
-            cur.execute('SELECT count(*) FROM gw_score_changes')
-            changed = cur.fetchone()[0]
-            cur.execute('''INSERT INTO runs
-                (universe_id,slot,source_times,player_count,changed_count)
-                VALUES (%s,%s,%s,%s,%s) RETURNING id''',
-                (uid, slot, Jsonb(source_times), len(scores), changed))
-            run_id = cur.fetchone()[0]
-            cur.execute('''INSERT INTO history(universe_id,player_id,slot,run_id,scores)
-                SELECT %s,player_id,%s,%s,scores FROM gw_score_changes''',
-                (uid, slot, run_id))
-            cur.execute('''INSERT INTO player_identity_history
-                (universe_id,player_id,changed_at,player_name,alliance_id,status)
-                SELECT %s,player_id,%s,player_name,alliance_id,status
-                FROM gw_identity_changes''', (uid, slot))
-            identity_changes = cur.rowcount
-    LOG.info('%s: committed %s score changes, %s identity changes in %.2fs',
-             uid, changed, identity_changes, time.perf_counter() - started)
-    return changed
 
+                    SELECT h.scores
+
+                    FROM history h
+
+                    WHERE h.universe_id = %s
+                      AND h.player_id = s.player_id
+
+                    ORDER BY h.slot DESC
+
+                    LIMIT 1
+
+                ) previous ON TRUE
+
+                WHERE previous.scores IS DISTINCT FROM s.scores
+            """, (
+                universe_id,
+            ))
+
+            cur.execute("""
+                SELECT COUNT(*)
+                FROM staging_changes
+            """)
+
+            changed_count = cur.fetchone()[0]
+
+            print(
+                f"[{universe_id}] "
+                f"Changed players: {changed_count}",
+                flush=True
+            )
+
+            # -----------------------------------------
+            # 7. Register collection run
+            # -----------------------------------------
+
+            cur.execute("""
+                INSERT INTO runs (
+                    universe_id,
+                    slot,
+                    source_times,
+                    player_count,
+                    changed_count
+                )
+
+                VALUES (
+                    %s,
+                    %s,
+                    %s,
+                    %s,
+                    %s
+                )
+
+                RETURNING id
+            """, (
+                universe_id,
+                slot,
+                Jsonb(times),
+                len(data),
+                changed_count
+            ))
+
+            run_id = cur.fetchone()[0]
+
+            # -----------------------------------------
+            # 8. Bulk insert changed history
+            # -----------------------------------------
+
+            cur.execute("""
+                INSERT INTO history (
+                    universe_id,
+                    player_id,
+                    slot,
+                    run_id,
+                    scores
+                )
+
+                SELECT
+                    %s,
+                    player_id,
+                    %s,
+                    %s,
+                    scores
+
+                FROM staging_changes
+            """, (
+                universe_id,
+                slot,
+                run_id
+            ))
+
+            print(
+                f"[{universe_id}] "
+                f"Historical records inserted",
+                flush=True
+            )
+
+    # Transaction committed successfully
+
+    elapsed = time.perf_counter() - start
+
+    print(
+        f"[{universe_id}] "
+        f"Persistence completed in {elapsed:.2f}s",
+        flush=True
+    )
+
+    return changed_count
 
 def main():
-    database_url = os.getenv('DATABASE_URL')
-    if not database_url:
-        raise SystemExit('DATABASE_URL GitHub secret is missing')
-    universes = json.loads(Path('config/universes.json').read_text(encoding='utf-8'))
-    slot = datetime.now(timezone.utc).replace(minute=0, second=0, microsecond=0)
-    failures = []
-    with psycopg.connect(database_url, autocommit=True, connect_timeout=15) as conn:
-        initialize_database(conn)
+    import psycopg
+    import requests
+    if not os.getenv('DATABASE_URL'):
+        raise SystemExit('DATABASE_URL is missing')
+    universes=json.loads(Path('config/universes.json').read_text())
+    slot=datetime.now(timezone.utc).replace(minute=0,second=0,microsecond=0)
+    errors=[]
+    with psycopg.connect(os.environ['DATABASE_URL'],autocommit=True,connect_timeout=15) as conn:
+        conn.execute(Path('sql/schema.sql').read_text())
         with requests.Session() as session:
-            session.headers['User-Agent'] = 'GalaxyWatch/1.0 (OGame public statistics)'
+            session.headers['User-Agent']='ogame-history/1.0'
             for universe in universes:
-                if not universe.get('enabled', True):
+                if not universe.get('enabled',True):
                     continue
                 try:
-                    LOG.info('Starting %s', universe['id'])
-                    scores, source_times = collect(session, universe['base_url'])
-                    identities = collect_players(session, universe['base_url'])
-                    persist(conn, universe, slot, scores, source_times, identities)
-                except Exception:
-                    LOG.exception('Collection failed: %s', universe['id'])
-                    failures.append(universe['id'])
-    if failures:
-        raise SystemExit('Failed universes: ' + ', '.join(failures))
-
-
-if __name__ == '__main__':
-    logging.basicConfig(level=logging.INFO,
-                        format='%(asctime)s %(levelname)s %(message)s')
+                    data,times=collect(session,universe['base_url'])
+                    changed=persist(conn,universe,slot,data,times)
+                    print(f"{universe['id']}: players={len(data)}, changed={changed}")
+                except Exception as exc:
+                    errors.append(universe['id'])
+                    print(f"ERROR {universe['id']}: {exc}")
+    if errors:
+        raise SystemExit('Failed: '+', '.join(errors))
+if __name__=='__main__':
     main()
