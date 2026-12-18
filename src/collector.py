@@ -86,6 +86,38 @@ def collect(session, base_url):
  
     return result, times
 
+def collect_players(session, base_url):
+
+    url = base_url.rstrip("/") + "/api/players.xml"
+
+    response = session.get(
+        url,
+        timeout=(10, 60)
+    )
+
+    response.raise_for_status()
+
+    root = ET.fromstring(response.content)
+
+    players = {}
+
+    for player in root.findall("player"):
+
+        player_id = int(player.attrib["id"])
+
+        players[player_id] = {
+            "name": player.attrib.get("name"),
+            "alliance_id": player.attrib.get("alliance"),
+            "status": player.attrib.get("status")
+        }
+
+    print(
+        f"Player information retrieved: {len(players)}",
+        flush=True
+    )
+
+    return players
+
 def persist(conn, universe, slot, data, times):
 
     import time
