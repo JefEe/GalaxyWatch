@@ -20,7 +20,7 @@ jobs:
         with:
           node-version: 22
       - run: npm install --no-save pg@8 fast-xml-parser@4
-      - run: node report.cjs
+      - run: node src.report.cjs
         env:
           DATABASE_URL: ${{ secrets.OGAME_DB_READ }}
           HOURS: 24
