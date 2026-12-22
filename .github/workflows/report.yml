@@ -1,0 +1,35 @@
+name: Report
+on:
+  workflow_run:
+    workflows: ["YOUR FETCH WORKFLOW NAME"]
+    types: [completed]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency: report
+
+jobs:
+  report:
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install --no-save pg@8 fast-xml-parser@4
+      - run: node report.cjs
+        env:
+          DATABASE_URL: ${{ secrets.OGAME_DB_READ }}
+          HOURS: 24
+      - if: ${{ !cancelled() }}
+        run: |
+          [ -d output ] || exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add output
+          git diff --cached --quiet || git commit -m "Update reports"
+          git pull --rebase
+          git push
