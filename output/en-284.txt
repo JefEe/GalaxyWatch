@@ -1,0 +1,1046 @@
+# EN 284 - no points gained for 24+ hours - created 2026-12-22T19:42:48.147Z
+player_id	name	status	points	hours_without_gain	planets
+100219	Vice Hati		32792	25	
+101384	Bradock		13480	31	
+100883	Geologist Lambda		10927	44	
+100508	gongo		3836	48	
+100647	Flyng Potato		3699	48	
+100662	Wosniakowski		3406	31	
+100633	CandySVK		2312	31	
+100768	Kvothe		2106	48	
+100663	KRXOMIR		1824	48	
+100814	Jojo		1658	48	
+100544	Marine66		1610	59	
+100286	Donald Duck		1606	44	
+100651	Technocrat Lagoon		1493	38	
+100961	Artemisia		1371	38	
+100784	Dawn		1108		
+100439	Mintchoco Hamburger		1009	66	
+100946	SrarWars		993	31	
+100977	Capt Oblivious		968	59	
+100122	btts		881	71	
+100118	baron jazzbud		842	31	
+100822	Captain Explorer		820	31	
+100481	Nikolatos		652	66	
+100648	Tensura		562	53	
+100973	Pitocles		544	68	
+100093	ZXC		524	59	
+101190	Angron		475	38	
+101133	Governor Mariner		431	48	
+100519	CrazyCatGuy		270	59	
+101369	KwaQ		228	38	
+101540	nbk69s		221	38	
+101272	King Theoden		217	44	
+101611	Sanguinius		212	25	
+101634	Procurator Saros		190	31	
+100497	bondfu		188	91	
+101397	Commodore Navi		185	53	
+100112	Constable Quasar		169	91	
+101675	Emperor Elixar		145	29	
+100514	Mogul Gemini		135	85	
+101781	Chief Crux		115	29	
+100535	Sevirash		103	27	
+101237	Emperor Kaizok		102	48	
+100197	Mogul Radiation		88	95	
+101420	Admiral Andromeda		81	44	
+101259	Sparrow		80	48	
+100711	WIRG		78	53	
+101408	Lord Wormhole		75	59	
+100249	Wind		72	79	
+101317	Renegade Kore		72	25	
+100629	Paco de Ankara		70	91	
+101119	Engineer Orcus		69	79	
+101000	patriots		68	85	
+100173	50_friends		67	74	
+100343	Spinb		65	95	
+100511	Turd		65	91	
+101584	Stadtholder Universe		64	48	
+101187	Jorj Exe		63	74	
+100792	Snoopi		63	85	
+100283	Commodore Eclipse		58	85	
+100455	Chuggins		54	79	
+101170	Raivisimo		52	31	
+100635	Kane		52	85	
+101469	Constable Atlas		51	44	
+100622	capellini		50	85	
+100924	Constable Deuterium		50	38	
+100598	Squash		49	85	
+100254	joe		47	95	
+100989	Sovereign Hercules		47	74	
+100255	Mogul Korean		47	95	
+101596	Bandit Titan		45	48	
+101845	soul knight		43		
+100178	Kubin		41	95	
+100896	Proconsul Discory		40	74	
+101172	Wojtun		35	>=79	
+101145	ari		34	>=79	
+101026	NaxtVV		28	59	
+101606	Gramaseirah		27	48	
+100464	Vice Indus		27	48	
+101139	Captain Cryptic		26	79	
+100103	NevaNips		25	79	
+101156	Haru_appa		25	53	
+101056	Proconsul Mars		23	31	
+100758	Dr Strassze		21	91	
+101417	YourFather18		20	>=68	
+100818	Font94		19	>=95	
+100582	Technocrat Zorion		18	44	
+100767	Sovereign Atlas		18	91	
+100680	Chancellor Retina		17	38	
+101166	Stadtholder Spirit		16	59	
+100429	Lord Lambda		16	95	
+101036	Hingure		15	85	
+100889	Surge0n		15	79	
+101862	Chancellor Polaris		15	28	
+100670	Amphy		14	95	
+100256	Captain Japetus		14	95	
+100414	Viceregent Oort		13	68	
+101704	EsteEL		13	44	
+101565	Necronlord		12	>=53	
+100861	Governor Kokain		12	74	
+100700	Captain Quantum		11	95	
+101470	Ruyagormeyenadam		10	>=66	
+101465	Yunara		9	>=66	
+100551	Sovereign Solar		9	>=99	
+100617	Mogul Remus		9	91	
+100359	Ville		8	95	
+100634	Miles Carter		8	95	
+101850	Galactic Nugget		8	>=31	
+100104	HideOrDie		7	>=99	
+101895	Consul Vostok		7	>=27	
+101885	Lord Asteroid		7	>=28	
+100885	Alemao		7	>=95	
+100560	Commander Cetus		7	74	
+100735	Commander Rhea		7	95	
+100742	QuerTos		7	>=95	
+101041	PEDROTUGA		7	>=91	
+101338	Bandit Deneb		6	71	
+101125	Ark		6	>=85	
+100832	Emperor Leo		6	85	
+101241	IforgetToSave		6	74	
+101513	Azen		6	48	
+101109	Daniel Jackson		6	79	
+101245	Technocrat Antares		6	74	
+100448	Discovery II		6	>=99	
+100765	Tlaloc		6	>=95	
+101902	Viceregent Stellar		6	>=26	
+101621	AdmiralEos		5	>=53	
+101734	Chancellor Meridian		5	>=44	
+101518	Engineer BB		5	27	
+100248	Kai		5	>=99	
+101249	Sovereign Viking		5	74	
+100032	Sovereign Aten		5	95	
+100468	The Sunny		5	>=99	
+101039	Vice Antares		5	44	
+101652	Swift		5	>=48	
+101610	Stadtholder Flare		4	>=53	
+100332	Skywalker		4	85	
+100203	Procurator Parsec		4	>=99	
+100533	mise		4	>=99	
+101230	dapei23		4	31	
+100658	WoNraTeD		4	>=99	
+101223	Archmaster Thrall		4	74	
+100620	Emperor Uriel		4	>=99	
+101124	Renegade Tauri		3	79	
+101712	Youinn		3	>=44	
+101603	BloodyOmen		3	>=53	
+101214	President Scout		3	59	
+100941	Helfikus		3	91	
+101880	Technocrat Keid		3	>=28	
+101284	Geologist Neptune		3	31	
+100383	President Tarvos		3	>=99	
+101070	Secret Keeper		3	>=85	
+100769	S1r0ke		3	>=95	
+101280	Procurator Nefarius		3	>=74	
+101499	congas194		3	>=59	
+101500	Noname		3	>=59	
+100760	Technocrat Discory		2	>=95	
+101165	IuliMax		2	>=79	
+100986	LeNad		2	>=91	
+101631	Viceregent Volans		2	>=48	
+100995	President Flyby		2	>=91	
+100138	sperma		2	>=99	
+101498	infas		2	38	
+101413	Procurator Quasar		2	>=68	
+101453	Emperor Svobus		2	>=68	
+101811	Inpetron		2	>=31	
+101096	Bandit Epsilon		2	>=85	
+101298	The Mitani		2	66	
+101108	Senator Eagle		2	>=85	
+101319	Feiro		2	44	
+101718	AntepliKasap		2	>=44	
+101028	Stadtholder Nemesis		2	>=91	
+101888	Senator Omicron		2	27	
+100985	Lune		2	>=91	
+101731	Constable Epsilon		2	>=44	
+101346	Xardia		2	>=74	
+100725	Commander Triton		1	95	
+101256	Chief Viking		1	>=74	
+101623	Emma		1	>=53	
+101501	Mastrodonte		1	>=59	
+101748	Kanteqin		1	>=44	
+100865	Jirka		1	>=95	
+101128	Chancellor Leda		1	59	
+100856	Sovereign Moon		1	>=95	
+100587	Geologist Orbiter		1	>=99	
+100626	Viceregent Matter		1	>=99	
+101636	DarkLegendSpain		1	>=48	
+101131	Technocrat Madza		1	>=85	
+101523	Wonkru		1	>=59	
+101002	Fytylitycro		1	>=91	
+101727	Marshal Aero		1	>=44	
+101016	LIBRA		1	>=91	
+100929	Procurator Gravity		1	>=95	
+100449	Chancellor Neso		1	>=99	
+101872	Prima Heda		1	>=29	
+100179	Technocrat Star		1	>=99	
+101227	Mogul Mercury		1	>=79	
+100264	Vice Japetus		1	>=99	
+101877	Constable Mimas		1	>=28	
+100557	Engineer Jupiter		1	85	
+101542	Kaze		1	>=59	
+100952	Aspielietjie		1	>=91	
+100956	Vice Neptune		1	>=91	
+101688	Lord Trojan		1	>=48	
+100722	Stadtholder Ceres		1	>=99	
+100668	Senator Centauri		1	74	
+101503	Chief Sao		1	>=59	
+100879	LegendDurao		1	>=95	
+100562	FedeSawa		1	>=99	
+101929	Consul Apus		1		
+100951	Viceregent Terra		0	>=91	
+100954	Consul Interstellar		0	>=91	
+100955	Noffense		0	>=91	
+100957	Czar Yakini		0	>=91	
+100958	Commodore Aero		0	>=91	
+100963	Commodore Castor		0	>=91	
+100965	Senator Xanthus		0	>=91	
+100967	Lord Lagoon		0	>=91	
+100968	Engineer Ganimed		0	>=91	
+100972	Stadtholder Ara		0	>=91	
+100975	Metaxades		0	>=91	
+100976	Mogul Zodiac		0	>=91	
+100980	Admiral Oberon		0	>=91	
+100981	Lonewolf		0	>=91	
+100984	Engineer Wasat		0	>=91	
+100990	Lieutenant Pulsar		0	>=91	
+100993	Procurator Thrust		0	>=91	
+100997	TomTom		0	>=91	
+100999	Procurator Tarvos		0	>=91	
+101005	Stadtholder Skat		0	>=91	
+101007	PiotrGinter		0	>=91	
+101009	Lieutenant Hubble		0	>=91	
+101010	Admiral Callisto		0	>=91	
+101011	Renegade Wasat		0	>=91	
+101013	Chancellor Hunter		0	>=91	
+101015	Renegade Ferret		0	>=91	
+101018	Director Probe		0	>=91	
+101020	Viceregent Taurus		0	>=91	
+101021	archaon		0	>=91	
+101022	Admiral Mars		0	>=91	
+101024	Admiral Lagoon		0	>=91	
+101025	Lieutenant Davida		0	>=91	
+101030	Technocrat Transit		0	>=91	
+101031	Engineer Orb		0	>=91	
+101032	Director Genesis		0	>=91	
+101033	Vice Lepus		0	>=91	
+101037	Commodore Astral		0	>=91	
+101043	Proconsul Echo		0	>=91	
+101045	Stadtholder Sao		0	>=91	
+101046	Alpharius		0	>=91	
+101047	Technocrat Lepus		0	>=91	
+101050	Imperator		0	>=91	
+101053	Consul Leda		0	>=91	
+101054	Captain Dawn		0	>=91	
+101055	Senator Kraz		0	>=91	
+101057	Czar Sigma		0	>=91	
+101059	Governor Zagadra		0	>=91	
+101061	Mogul Castor		0	>=91	
+101062	Admiral Wasat		0	>=91	
+101066	Procurator Aries		0	>=85	
+101067	Mogul Neutron		0	>=85	
+101068	Technocrat Echo		0	>=85	
+101069	Senator Sao		0	>=85	
+101072	Technocrat Artemis		0	>=85	
+101073	Whatever		0	>=85	
+101080	Governor Atlas		0	>=85	
+101081	Renegade Pegasus		0	>=85	
+101082	Director Fireball		0	>=85	
+101083	Stadtholder Hubble		0	>=85	
+101084	Consul Malin		0	>=85	
+101085	Emperor Sigma		0	>=85	
+101087	Lieutenant Gamma		0	>=85	
+101088	Governor Titan		0	>=85	
+101089	Senator Probe		0	>=85	
+101091	Admiral Antimatter		0	>=85	
+101093	Bandit Aurora		0	>=85	
+101095	Vice Stingray		0	>=85	
+101097	Geologist Mariner		0	>=85	
+101100	Emperor Quantum		0	>=85	
+101105	Consul Terra		0	>=85	
+101106	Lieutenant Owl		0	>=85	
+101107	Constable Magellan		0	>=85	
+101110	Admiral Indus		0	>=85	
+101116	Elrond		0	>=85	
+101118	Captain Klio		0	>=85	
+101120	Geologist Vostok		0	>=85	
+101121	Mogul Altair		0	>=85	
+101122	Vice Centauri		0	>=85	
+101123	Sovereign Davida		0	>=85	
+101127	Luigui		0	>=85	
+101129	Stadtholder Fay		0	>=85	
+101130	Geologist Saros		0	>=85	
+101135	Carla		0	>=85	
+101136	Governor Ara		0	>=85	
+101138	Marshal Draco		0	>=85	
+101140	Lieutenant Icarus		0	>=85	
+101143	Renegade Cetus		0	>=79	
+101146	Chief Explorer		0	>=79	
+101147	Sovereign Kraz		0	>=79	
+101148	Czar Spirit		0	>=79	
+101153	Stadtholder Quantum		0	>=79	
+101154	Procurator Lagoon		0	>=79	
+101155	Senator Ganimed		0	>=79	
+101157	Engineer Quasar		0	>=79	
+101158	Czar Apus		0	>=79	
+101159	Matrakk		0	>=79	
+101160	Commodore Deuterium		0	>=79	
+101161	Lord Ultraviolet		0	>=79	
+101162	Captain Tau		0	>=79	
+101164	Guvenlisamet		0	>=79	
+101167	Marshal Oberon		0	>=79	
+101168	Senator Hyperion		0	>=79	
+101174	Sovereign Cosmos		0	>=79	
+101176	Senator Supernova		0	>=79	
+101178	Hanako		0	>=79	
+101179	Arkana		0	>=79	
+101180	Consul Lagoon		0	>=79	
+101181	Tomo Tomato		0	>=79	
+101182	THELDA		0	>=79	
+101183	Nemesisx		0	>=79	
+101184	Proconsul Zagadra		0	>=79	
+101185	President Transit		0	>=79	
+101186	Lord Malin		0	>=79	
+101191	Lord Orcus		0	>=79	
+101192	Senator Aerglo		0	>=79	
+101197	Stadtholder Mizar		0	>=79	
+101198	Sovereign Space		0	>=79	
+101199	Stadtholder Grus		0	>=79	
+101200	Commodore Fenrir		0	>=79	
+101203	Geologist Neutron		0	>=79	
+101204	Lieutenant Zibal		0	>=79	
+101205	Proconsul Corona		0	>=79	
+101206	Captain Halo		0	>=79	
+101207	Technocrat Uriel		0	>=79	
+101208	Jorj The Second		0	>=79	
+101209	Chancellor Orbit		0	>=79	
+101211	Chief Ranger		0	>=79	
+101212	Marshal Proteus		0	>=79	
+101216	Procurator Lepus		0	>=79	
+101218	Bandit Mercury		0	>=79	
+101220	Marshal Buzz		0	>=79	
+101221	Geologist Eclipse		0	>=79	
+101222	Noize		0	>=79	
+101224	Geologist Orion		0	>=79	
+101225	Senator Nemesis		0	>=79	
+101226	Bandit Owl		0	>=79	
+101228	Viceregent Orbiter		0	>=79	
+101229	Technocrat Portia		0	>=79	
+101231	Consul Orion		0	>=79	
+101233	President Pallas		0	>=79	
+101236	Stadtholder Phoenix		0	>=79	
+101238	Procurator Scorpius		0	>=79	
+101242	MeoMe		0	>=79	
+101244	Senator Keid		0	>=79	
+101246	President Genesis		0	>=79	
+101248	Renegade Grus		0	>=79	
+101250	Garon61		0	>=79	
+101251	Director Castor		0	>=74	
+101252	Mogul Cosmara		0	>=74	
+101257	Renegade Proteus		0	>=74	
+101260	Guru152		0	>=74	
+101262	Lieutenant Leonis		0	>=74	
+101265	Emperor Cetus		0	>=74	
+101266	Constable Jericho		0	>=74	
+101267	Commander Pegasus		0	>=74	
+101268	Sovereign Cupid		0	>=74	
+101269	Constable Charon		0	>=74	
+101270	Mogul Orion		0	>=74	
+101274	mooo1		0	>=74	
+101275	Lord Ceres		0	>=74	
+101276	Viceregent Orcus		0	>=74	
+101277	Commander Scorpius		0	>=74	
+101278	Admiral Sao		0	>=74	
+101281	Admiral Sun		0	>=74	
+101287	Proconsul Aten		0	>=74	
+101288	Marshal Oort		0	>=74	
+101290	Chancellor Stingray		0	>=74	
+101294	Marshal Sagan		0	>=74	
+101295	DumaRafar		0	>=74	
+101297	Commander Jupiter		0	>=74	
+101299	Czar Elara		0	>=74	
+101301	Proconsul Themis		0	>=74	
+101303	Admiral Kraz		0	>=74	
+101304	Admiral Retina		0	>=74	
+101305	Commodore Malin		0	>=74	
+101306	Lord Io		0	>=74	
+101308	Consul Majoris		0	>=74	
+101309	Engineer Sagan		0	>=74	
+101310	Chief Leto		0	>=74	
+101311	Admiral Perseids		0	>=74	
+101315	Renegade Eridanus		0	>=74	
+101316	Technocrat Euler		0	>=74	
+101318	Lord Neptune		0	>=74	
+101320	Marshal Alpha		0	>=74	
+101321	Asipoyraz		0	>=74	
+101323	Sovereign Titan		0	>=74	
+101324	Technocrat Midas		0	>=74	
+101325	Admiral Kore		0	>=74	
+101329	Commodore Flare		0	>=74	
+101330	Constable Davida		0	>=74	
+101332	Renegade Sedna		0	>=74	
+101334	Mogul Aero		0	>=74	
+101335	Constable Keid		0	>=74	
+101336	aZoTe		0	>=74	
+101337	alucinogenio		0	>=74	
+101339	Viceregent Keid		0	>=74	
+101340	Commodore Pollux		0	>=74	
+101342	Bandit Helio		0	>=74	
+101343	Emperor Sunspot		0	>=74	
+101344	Captain Polaris		0	>=74	
+101345	GAVRAN		0	>=74	
+101347	kbfbvhijniuni		0	>=74	
+101349	Commander Solar		0	>=74	
+101350	Lord Nekkar		0	>=71	
+101351	Governor Stellar		0	>=71	
+101353	President Astral		0	>=71	
+101354	Bandit Artemis		0	>=71	
+101356	Governor Stardust		0	>=71	
+101361	Technocrat Mercury		0	>=71	
+101362	Director Lambda		0	>=71	
+101363	Lieutenant Flare		0	>=71	
+101365	Vice Radiation		0	>=71	
+101366	Czar Redshift		0	>=71	
+101367	Diesel		0	>=71	
+101368	Emperor Nomad		0	>=71	
+101370	Commodore Helio		0	>=71	
+101371	Governor joker		0	>=71	
+101373	Admiral Leto		0	>=71	
+101376	President Mizar		0	>=71	
+101377	President Jupiter		0	>=71	
+101379	Proconsul Io		0	>=71	
+101380	Lord Dawes		0	>=71	
+101382	Renegade Nestor		0	>=71	
+101383	Lord Cygnus		0	>=71	
+101385	Da hutt		0	>=71	
+101386	Vice Nash		0	>=71	
+101387	Renegade Perseus		0	>=71	
+101388	Mogul Thrust		0	>=71	
+101389	MhaighEo		0	>=71	
+101390	Commodore Moon		0	>=71	
+101391	Chief Sagan		0	>=71	
+101392	Chancellor Skat		0	>=71	
+101394	Proconsul Ranger		0	>=71	
+101395	Geologist Malin		0	>=71	
+101399	Czar Archer		0	>=71	
+101400	Sovereign Veil		0	>=71	
+101401	Viceregent Andromeda		0	>=71	
+101402	Captain Amos		0	>=71	
+101403	Emperor Kassis		0	>=71	
+101404	Lord Tauri		0	>=71	
+101406	Director Sagittarius		0	>=68	
+101407	Governor Klio		0	>=68	
+101409	Lord Parsec		0	>=68	
+101411	President Oort		0	>=68	
+101412	Renegade Meteor		0	>=68	
+101414	Marshal Probe		0	>=68	
+101416	Procurator Meridian		0	>=68	
+101418	Consul Volans		0	>=68	
+101419	Geologist Tauri		0	>=68	
+101422	Emperor Euler		0	>=68	
+101423	Chancellor Vulcan		0	>=68	
+101424	Chief Hercules		0	>=68	
+101425	Bandit Astral		0	>=68	
+101428	Bandit Radiation		0	>=68	
+101429	Proconsul Sigma		0	>=68	
+101431	Marshal Sputnik		0	>=68	
+101432	Engineer Universe		0	>=68	
+101433	Bandit Voids		0	>=68	
+101434	Renegade Taurus		0	>=68	
+101435	Commander Sol		0	>=68	
+101436	Neo0300		0	>=68	
+101438	Sovereign Hydra		0	>=68	
+101440	Commodore Ceti		0	>=68	
+101443	Commander Quorix		0	>=68	
+101444	Vice Rocket		0	>=68	
+101446	Renegade Flyby		0	>=68	
+101447	Super Adolf		0	>=68	
+101448	Viceregent Explorer		0	>=68	
+101449	Lord dio		0	>=68	
+101451	TanhatarinSardar		0	>=68	
+101456	Mill307		0	>=68	
+101458	BRakeNN		0	>=68	
+101461	Consul Celestial		0	>=66	
+101463	Sovereign Remus		0	>=66	
+101466	Bandit Helix		0	>=66	
+101467	Vice Io		0	>=66	
+101468	Renegade Sirius		0	>=66	
+101471	Sovereign Ranger		0	>=66	
+101472	President Ranger		0	>=66	
+101474	Technocrat Phoebe		0	>=66	
+101475	Lord Elara		0	>=66	
+101476	Admiral Ceres		0	>=66	
+101477	Captain Sigma		0	>=66	
+101481	Commodore Puck		0	>=66	
+101482	Czar Dorado		0	>=66	
+101483	Emperor Ceti		0	>=66	
+101484	Lieutenant Celestial		0	>=66	
+101485	Chancellor Magellan		0	>=66	
+101487	Technocrat Terra		0	>=66	
+101489	Chief Roque		0	>=66	
+101491	Consul Ferret		0	>=66	
+101492	Governor Spacewalk		0	>=66	
+101495	Viceregent Buzz		0	>=66	
+101496	Stadtholder Neptune		0	>=66	
+101497	Procurator Phoebe		0	>=66	
+101502	Venom		0	>=59	
+101504	Constable Cosmo		0	>=59	
+101505	Engineer Vulcan		0	>=59	
+101506	Bandit Pan		0	>=59	
+101507	Sovereign Castor		0	>=59	
+101508	Commander Saturn		0	>=59	
+101509	Constable Celestial		0	>=59	
+101510	Lord Alpha		0	>=59	
+101511	Procurator Epsilon		0	>=59	
+101512	Geologist Archer		0	>=59	
+101514	Constable Twighlight		0	>=59	
+101515	Chancellor Tyrian		0	>=59	
+101516	Technocrat Cetus		0	>=59	
+101517	Senator Europa		0	>=59	
+101520	Mogul Zibal		0	>=59	
+101524	Senator Dawn		0	>=59	
+101525	Lieutenant Halo		0	>=59	
+101528	Renegade Star		0	>=59	
+101529	Commander Japetus		0	>=59	
+101530	(unknown)		0	>=59	
+101531	Mogul Deuterium		0	>=59	
+101532	Emperor Cassini		0	>=59	
+101533	Governor Portia		0	>=59	
+101535	Emperor Eridanus		0	>=59	
+101536	HullKotkas		0	>=59	
+101541	Mogul Parsec		0	>=59	
+101543	Chancellor Icarus		0	>=59	
+101545	Senator Lepus		0	>=59	
+101547	Vice Triton		0	>=53	
+101548	YarGlouB		0	>=53	
+101549	Lord Kuma		0	>=53	
+101550	Captain Spacewalk		0	>=53	
+101553	Czar Veil		0	>=53	
+101554	Czar Ceres		0	>=53	
+101555	Bandit Palma		0	>=53	
+101556	Emperor Genesis		0	>=53	
+101558	Commander Ara		0	>=53	
+101559	Renegade Palma		0	>=53	
+101561	Baschan Harkonnen		0	>=53	
+101562	Emperor Dom		0	>=53	
+101563	Senator Stardust		0	>=53	
+101564	Admiral Astral		0	>=53	
+101567	Commodore Triton		0	>=53	
+101568	Emperor Telesto		0	>=53	
+101570	Mogul Voyager		0	>=53	
+101571	Sovereign Sao		0	>=53	
+101573	Garbageman		0	>=53	
+101574	President Erato		0	>=53	
+101575	Emperor Artemis		0	>=53	
+101576	Lieutenant Voyager		0	>=53	
+101578	Director Phoenix		0	>=53	
+101579	Eningly		0	>=53	
+101581	Senator Zagadra		0	>=53	
+101582	Captain Metis		0	>=53	
+101583	Stadtholder Vega		0	>=53	
+101585	Senator Trojan		0	>=53	
+101586	Commander Intellan		0	>=53	
+101587	Vice Ceres		0	>=53	
+101588	Senator Neso		0	>=53	
+101590	President Barym		0	>=53	
+101591	Stadtholder Phoebe		0	>=53	
+101592	Galen Orso		0	>=53	
+101595	Proconsul Archer		0	>=53	
+101597	Lieutenant Zodiac		0	>=53	
+101598	Marshal Lambda		0	>=53	
+101599	Alxtrkhv		0	>=53	
+101601	Sovereign Eridanus		0	>=53	
+101602	Technocrat Gamma		0	>=53	
+101605	Emperor Atlas		0	>=53	
+101607	Stadtholder Nebulion		0	>=53	
+101608	Vice Hunter		0	>=53	
+101612	Emperor Ares		0	>=53	
+101613	Constable Orion		0	>=53	
+101615	Director Epsilon		0	>=53	
+101617	Czar Triton		0	>=53	
+101618	Captain Titan		0	>=53	
+101619	Pocscibalo		0	>=53	
+101622	Mogul Sedna		0	>=53	
+101624	BlaseLemur33433		0	>=53	
+101625	Technocrat Davida		0	>=53	
+101627	Senator Gliese		0	>=53	
+101629	Engineer Helios		0	>=48	
+101635	Commodore Davida		0	>=48	
+101637	Consul Alpha		0	>=48	
+101638	Commodore Vulcan		0	>=48	
+101640	President Hydra		0	>=48	
+101641	Renegade Trojan		0	>=48	
+101642	AkanameSoujiya		0	>=48	
+101643	Stadtholder Helios		0	>=48	
+101644	Marshal Ultraviolet		0	>=48	
+101645	Commander Themis		0	>=48	
+101647	Director Europa		0	>=48	
+101648	Sovereign Lambda		0	>=48	
+101649	Chancellor Universe		0	>=48	
+101650	Harry mason		0	>=48	
+101651	Mogul Solar		0	>=48	
+101653	Engineer Tauri		0	>=48	
+101655	President Flame		0	>=48	
+101658	KRI3G		0	>=48	
+101659	Chancellor Vela		0	>=48	
+101660	michelle		0	>=48	
+101661	Commodore Indus		0	>=48	
+101662	Stadtholder Remus		0	>=48	
+101663	Lord Hale		0	>=48	
+101664	Chancellor Apus		0	>=48	
+101665	Proconsul Space		0	>=48	
+101666	SDSDS		0	>=48	
+101667	Stadtholder Callisto		0	>=48	
+101668	Mogul Nebula		0	>=48	
+101670	Captain Pluto		0	>=48	
+101673	Renegade Nusakan		0	>=48	
+101674	Viceregent Serpentis		0	>=48	
+101676	Senator Omega		0	>=48	
+101677	President Iris		0	>=48	
+101679	Vice Themis		0	>=48	
+101681	Marshal Saros		0	>=48	
+101682	Captain Moon		0	>=48	
+101683	Commodore Skat		0	>=48	
+101684	Admiral Davida		0	>=48	
+101685	Songo		0	>=48	
+101687	President Explorer		0	>=48	
+101690	Admiral Eagle		0	>=48	
+101691	Bandit Galaxy		0	>=48	
+101693	Director Viking		0	>=48	
+101694	Commodore Tauri		0	>=48	
+101696	Zimiong		0	>=48	
+101698	Renegade Uriel		0	>=48	
+101699	Consul Infrared		0	>=48	
+101700	Czar Antares		0	>=48	
+101701	Lord Blackwell		0	>=48	
+101703	Marshal Pandora		0	>=48	
+101705	Sovereign Magnetar		0	>=48	
+101706	Consul Wezen		0	>=48	
+101707	Emperor Nestor		0	>=48	
+101708	Volrath		0	>=48	
+101709	Geologist Amaral		0	>=44	
+101711	Captain Midas		0	>=44	
+101713	Constable Titan		0	>=44	
+101714	Proconsul Terra		0	>=44	
+101719	Constable Oberon		0	>=44	
+101720	Proconsul Universe		0	>=44	
+101721	Sovereign Deimos		0	>=44	
+101722	President Meteor		0	>=44	
+101724	Admiral Sagan		0	>=44	
+101725	Renegade Helio		0	>=44	
+101726	Governor Amos		0	>=44	
+101728	Proconsul Vulcan		0	>=44	
+101729	Lord Seti		0	>=44	
+101732	Director Voyager		0	>=44	
+101735	Sovereign Helio		0	>=44	
+101736	Oxidrine		0	>=44	
+101737	Czar Epsilong		0	>=44	
+101738	Proconsul Orbit		0	>=44	
+101740	Mogul Spirit		0	>=44	
+101741	Czar Echo		0	>=44	
+101742	Engineer Eclipse		0	>=44	
+101743	Mogul Lambda		0	>=44	
+101744	Czar Tauri		0	>=44	
+101745	gypto		0	>=44	
+101746	Kantegin		0	>=44	
+101747	Lord Vega		0	>=44	
+101749	Viceregent Fidis		0	>=44	
+101751	Chief Helio		0	>=44	
+101752	Captain Zibal		0	>=44	
+101753	Nawak		0	>=44	
+101754	Stadtholder Herschel		0	>=44	
+101755	Marshal Mars		0	>=44	
+101758	Sembis		0	>=44	
+101760	Naishax		0	>=44	
+101761	Vice Trojan		0	>=38	
+101762	WoOza		0	>=38	
+101763	Governor Dorado		0	>=38	
+101765	Chancellor Zenith		0	>=38	
+101768	Senator Ares		0	>=38	
+101769	Vice Tauri		0	>=38	
+101772	Emperor Eclipse		0	>=38	
+101773	Proconsul Amaral		0	>=38	
+101775	Vice Leonis		0	>=38	
+101776	Senator Klio		0	>=38	
+101778	Lord Scorpius		0	>=38	
+101779	Senator Sagan		0	>=38	
+101780	Senator Vesta		0	>=38	
+101783	Vice Apus		0	>=38	
+101785	Sovereign Gamma		0	>=38	
+101786	Mogul Navi		0	>=38	
+101787	Senator Vela		0	>=38	
+101790	Proconsul Sun		0	>=38	
+101791	Proconsul Skat		0	>=38	
+101792	Need Friends		0	>=38	
+101794	Chief Phobos		0	>=38	
+101795	Procurator Fenrir		0	>=38	
+101796	Renegade Puck		0	>=38	
+101797	Renegade Ceti		0	>=38	
+101798	Legalitor		0	>=38	
+101800	Geologist Phobos		0	>=38	
+101801	Chancellor Grus		0	>=38	
+101802	Chief Mizar		0	>=38	
+101803	Admiral Antares		0	>=38	
+101804	IrisIgrito		0	>=38	
+101805	Engineer Thrust		0	>=38	
+101806	Consul Europa		0	>=38	
+101808	Pilsen		0	>=38	
+101809	Marshal Phoebe		0	>=38	
+101810	Mogul Sattelite		0	>=38	
+101812	Senator Galaxy		0	>=31	
+101813	Senator Indus		0	>=31	
+101815	Mogul Proton		0	>=31	
+101816	Adacek		0	>=31	
+101818	Viceregent Sputnik		0	>=31	
+101819	Czar Columbo		0	>=31	
+101820	Bandit Uranus		0	>=31	
+101825	SULTAN SULEYMAN		0	>=31	
+101826	Captain Crux		0	>=31	
+101828	Procurator Telesto		0	>=31	
+101830	YAPA		0	>=31	
+101831	Engineer Charles		0	>=31	
+101832	Stadtholder Eos		0	>=31	
+101833	Marshal Puck		0	>=31	
+101834	the king		0	>=31	
+101835	Proconsul Zenith		0	>=31	
+101836	Constable Fidis		0	>=31	
+101837	Renegade Serpentis		0	>=31	
+101838	fraegi		0	>=31	
+101840	Woolf		0	>=31	
+101841	Nikktor		0	>=31	
+101843	Farmer		0	>=31	
+101844	Commander Mercury		0	>=31	
+101847	Emperor Deneb		0	>=31	
+101848	Rau Malor		0	>=31	
+101852	Chief Pegasus		0	>=31	
+101853	President Rhea		0	>=31	
+101855	Director Apollo		0	>=31	
+101857	Chancellor Serpentis		0	>=31	
+101858	Geologist Navi		0	>=31	
+101859	Chancellor Eridanus		0	>=31	
+101860	Lord Hydra		0	>=31	
+101861	Sovereign Flare		0	>=31	
+101864	Technocrat Eclipse		0	>=31	
+101865	President Starburst		0	>=31	
+101867	Renegade Pioneer		0	>=31	
+101868	Sovereign Beid		0	>=29	
+101870	Chief Stardust		0	>=29	
+101871	Governor Solar		0	>=29	
+101873	Lieutenant Atlas		0	>=29	
+101874	Constable Buzz		0	>=29	
+101875	Director Kraz		0	>=29	
+101878	Viceregent Beid		0	>=28	
+101879	kentut		0	>=28	
+101881	Viceregent Eagle		0	>=28	
+101882	Admiral Draxar		0	>=28	
+101883	KJLIM		0	>=28	
+101884	Lieutenant Infrared		0	>=28	
+101887	Lord Sirius		0	>=28	
+101890	FolkBear		0	>=28	
+101891	Captain Discory		0	>=28	
+101896	Director Aries		0	>=27	
+101897	EnRioX		0	>=27	
+101899	Renegade Saturn		0	>=26	
+101901	Director Amos		0	>=26	
+101904	Director Crux		0	>=26	
+101905	Sovereign Pluto		0	>=26	
+101906	Constable Pioneer		0	>=26	
+101907	Constable Orbit		0	>=26	
+101908	Vice Galileo		0	>=26	
+101909	exitus		0	>=26	
+101910	Dier		0	>=26	
+101911	Constable Aurora		0	>=25	
+101912	Renegade Aten		0	>=25	
+101913	Lieutenant Lambda		0	>=25	
+101914	Proconsul Thrust		0	>=25	
+101915	Chief Star		0	>=25	
+101917	Engineer Triton		0	>=25	
+101919	General Jack		0	>=25	
+101920	kartonkapak		0	>=25	
+101921	Technocrat Orbit		0	>=25	
+101922	Czar Kraz		0		
+101925	Emperor Auriga		0		
+101926	Viceregent Galileo		0		
+101927	Chancellor Scorpius		0		
+101928	Shadowarsa		0		
+101930	Czar Comet		0		
+101931	Viceregent Flame		0		
+101933	Geologist Celestial		0		
+100005	President Nusakan		0	>=99	
+101934	Engineer Ferret		0		
+100009	Procurator Charon		0	>=99	
+100030	Chancellor Omega		0	>=99	
+100043	Technocrat Ceres		0	>=99	
+100054	Consul Crux		0	>=99	
+100057	President Pavo		0	>=99	
+100074	Renegade Virgo		0	>=99	
+100101	Lisan Al Gabzer		0	>=99	
+100111	Technocrat Cupid		0	>=99	
+100128	Commodore Viking		0	>=99	
+100134	LARS9000		0	>=99	
+100136	Commodore Meteor		0	>=99	
+100159	Captain Cake		0	>=99	
+100160	Director Galileo		0	>=99	
+100161	Consul Sirius		0	>=99	
+100165	Technocrat Deuterium		0	>=99	
+100172	Chancellor Epsilon		0	>=99	
+100174	Director Delta		0	>=99	
+100181	babukica		0	>=99	
+100188	Consul Nebula		0	>=99	
+100190	Engineer Phoenix		0	>=99	
+100194	Senator Sigma		0	>=99	
+100195	Mogul Virgo		0	>=99	
+100198	Geologist Apus		0	>=99	
+100205	Lord Eclipse		0	>=99	
+100207	Proconsul Hydra		0	>=99	
+100212	Lieutenant Omicron		0	>=99	
+100216	Sovereign Fidis		0	>=99	
+100218	Chief Archer		0	>=99	
+100221	Czar Tycho		0	>=99	
+100223	Captain Malin		0	>=99	
+100224	Consul Matter		0	>=99	
+100227	Stadtholder Yakini		0	>=99	
+100234	President Mercury		0	>=99	
+100235	Governor Phobos		0	>=99	
+100239	Mogul Transit		0	>=99	
+100243	Sovereign Centauri		0	>=99	
+100245	Commodore Deimos		0	>=99	
+100247	Charlie		0	>=99	
+100250	Kontystka Zenubia		0	>=99	
+100251	Consul Leo		0	>=99	
+100253	Stadtholder Zenith		0	>=99	
+100263	Stadtholder Orbit		0	>=99	
+100265	gordlike		0	>=99	
+100266	Lenogi		0	>=99	
+100267	GuroLaghima		0	>=99	
+100270	kamikadse		0	>=99	
+100277	Lieutenant Scorpius		0	>=99	
+100287	Constable Triton		0	>=99	
+100290	Senator Beid		0	>=99	
+100295	tastig player		0	>=99	
+100297	Renegade Lambda		0	>=99	
+100298	Sovereign Vela		0	>=99	
+100301	Lord Xanthus		0	>=99	
+100303	Proconsul Beid		0	>=99	
+100314	Governor Fay		0	>=99	
+100319	Lieutenant Astral		0	>=99	
+100322	Engineer Nebula		0	>=99	
+100324	Technocrat Voids		0	>=99	
+100330	Consul Euler		0	>=99	
+100331	Constable Zodiac		0	>=99	
+100333	DORAMAS		0	>=99	
+100335	Geologist Nekkar		0	>=99	
+100338	Vice Pandora		0	>=99	
+100339	Chancellor Jupiter		0	>=99	
+100342	Need30Friends		0	>=99	
+100347	Sovereign Wezen		0	>=99	
+100351	Emperor Voids		0	>=99	
+100355	Emperor Kastra		0	>=99	
+100356	Stadtholder Epsilon		0	>=99	
+100357	Commander Veil		0	>=99	
+100361	Governor Japetus		0	>=99	
+100362	Proconsul Vela		0	>=99	
+100364	Renegade Voids		0	>=99	
+100366	Senator Flare		0	>=99	
+100367	Governor Ceres		0	>=99	
+100371	Lieutenant Horizon		0	>=99	
+100374	Emperor Zenith		0	>=99	
+100379	Captain Fireball		0	>=99	
+100381	Viceregent Sigma		0	>=99	
+100382	Captain Pulsar		0	>=99	
+100384	Captain Magnetar		0	>=99	
+100388	Stadtholder Sigma		0	>=99	
+100390	Bandit Cassini		0	>=99	
+100392	Governor Eris		0	>=99	
+100397	Governor Galileo		0	>=99	
+100398	Captain Eridanus		0	>=99	
+100399	Stadtholder Kepler		0	>=99	
+100400	Boss		0	>=99	
+100406	Chancellor Deuterium		0	>=99	
+100408	Consul Proteus		0	>=99	
+100411	Mogul Eris		0	>=99	
+100412	Senator Nash		0	>=99	
+100415	Lord Antimatter		0	>=99	
+100419	Emperor Hercules		0	>=99	
+100425	Consul Quantum		0	>=99	
+100427	zendriver		0	>=99	
+100435	Viceregent Nomad		0	>=99	
+100437	Lieutenant Crux		0	>=99	
+100440	Procurator Artemis		0	>=99	
+100444	Heathen		0	>=99	
+100447	Bandit Rover		0	>=99	
+100450	Poe		0	>=99	
+100451	Consul Sao		0	>=99	
+100456	Senator Sun		0	>=99	
+100457	Consul Indus		0	>=99	
+100458	SoD		0	>=99	
+100466	Boaty McBoatface		0	>=99	
+100475	Consul Eridanus		0	>=99	
+100480	Watt		0	>=99	
+100482	Czar Remus		0	>=99	
+100489	Discovery I		0	>=99	
+100498	Megan Fox		0	>=99	
+100502	Renegade Magnetar		0	>=99	
+100505	Governor Aten		0	>=99	
+100506	Procurator Hyperion		0	>=99	
+100510	Emperor Vylarion		0	>=99	
+100512	Senator Mizar		0	>=99	
+100513	Faker		0	>=99	
+100516	Senator Pathfinder		0	>=99	
+100517	Thomous		0	>=99	
+100524	Engineer Io		0	>=99	
+100526	Marshal Leto		0	>=99	
+100542	Vice Antimatter		0	>=99	
+100547	Chief Nekkar		0	>=99	
+100549	Lord Twighlight		0	>=99	
+100550	Admiral Voids		0	>=99	
+100554	Czar Aries		0	>=99	
+100556	Lieutenant Gliese		0	>=99	
+100563	Constable Kastra		0	>=99	
+100567	Proconsul Herschel		0	>=99	
+100569	Admiral Galileo		0	>=99	
+100572	Renegade Eos		0	>=99	
+100574	Sovereign Orcus		0	>=99	
+100576	Commodore Crux		0	>=99	
+100579	Menace		0	>=99	
+100589	Lord Pulsar		0	>=99	
+100591	Sovereign Ares		0	>=99	
+100592	Commander Pavo		0	>=99	
+100593	Chancellor Pioneer		0	>=99	
+100594	Pollux		0	>=99	
+100595	Admiral Hale		0	>=99	
+100600	Engineer Uranus		0	>=99	
+100608	Procurator Uranus		0	>=99	
+100610	Viceregent Nash		0	>=99	
+100614	Marshal Flare		0	>=99	
+100618	Lord Fidis		0	>=99	
+100623	Director Seti		0	>=99	
+100624	Another		0	>=99	
+100627	Governor Kastra		0	>=99	
+100631	Constable Auriga		0	>=99	
+100636	Fifty		0	>=99	
+100637	Commander Navi		0	>=99	
+100641	President Io		0	>=99	
+100643	Admiral Apollo		0	>=99	
+100644	Lord Columbo		0	>=99	
+100646	Emperor Fidis		0	>=99	
+100652	Mogul Elara		0	>=99	
+100653	Commodore Star		0	>=99	
+100654	Sugablade		0	>=99	
+100656	Emperor Sun		0	>=99	
+100659	Procurator Uriel		0	>=99	
+100660	Lieutenant Fidis		0	>=99	
+100661	Procurator Serpentis		0	>=99	
+100667	Constable Redshift		0	>=99	
+100675	Constable Hydra		0	>=99	
+100678	Chief Proteus		0	>=99	
+100679	Procurator Navi		0	>=99	
+100683	Exe		0	>=99	
+100706	Engineer Rover		0	>=99	
+100707	Commodore Voids		0	>=99	
+100710	Bandit Uriel		0	>=99	
+100712	Engineer Lambda		0	>=99	
+100717	Chancellor Stellar		0	>=99	
+100718	Constable Cosmos		0	>=99	
+100721	Constable Flame		0	>=99	
+100728	Engineer Genesis		0	>=99	
+100729	Director Pallas		0	>=99	
+100732	Stadtholder Anduron		0	>=99	
+100734	Geologist Cosmo		0	>=99	
+100738	Bandit Icarus		0	>=99	
+100743	Vice Libra		0	>=95	
+100744	Engineer Orion		0	>=95	
+100745	Czar Nestor		0	>=95	
+100747	Mogul Retina		0	>=95	
+100748	Captain Pathfinder		0	>=95	
+100766	Bandit Flare		0	>=95	
+100775	Governor Antimatter		0	>=95	
+100776	Procurator Helios		0	>=95	
+100778	Chancellor Columbo		0	>=95	
+100783	Admiral Saturn		0	>=95	
+100790	PRO		0	>=95	
+100791	Technocrat Oort		0	>=95	
+100799	Stadtholder Leda		0	>=95	
+100802	Commander Vostok		0	>=95	
+100803	Mogul Leto		0	>=95	
+100806	Proconsul Ferret		0	>=95	
+100807	Lieutenant Barym		0	>=95	
+100809	Constable Meteor		0	>=95	
+100810	Senator Quantum		0	>=95	
+100811	Bandit Kore		0	>=95	
+100813	Admiral Quasar		0	>=95	
+100815	Lord Titan		0	>=95	
+100819	Commander Sputnik		0	>=95	
+100823	Constable Kraz		0	>=95	
+100825	Geologist Moon		0	>=95	
+100826	Vice Hale		0	>=95	
+100828	Viceregent Seren		0	>=95	
+100830	Technocrat Proteus		0	>=95	
+100838	Proconsul Eos		0	>=95	
+100839	Constable Fay		0	>=95	
+100841	Commander Vulcan		0	>=95	
+100845	Senator Cosmo		0	>=95	
+100846	Mogul Hyperion		0	>=95	
+100848	President Hale		0	>=95	
+100849	President Galileo		0	>=95	
+100851	Geologist Kepler		0	>=95	
+100852	Constable Draco		0	>=95	
+100853	Constable Eris		0	>=95	
+100854	Czar Gamma		0	>=95	
+100858	Sovereign Eclipse		0	>=95	
+100860	Lieutenant Skat		0	>=95	
+100866	Stadtholder Flame		0	>=95	
+100869	DarkSide		0	>=95	
+100870	Lord Rover		0	>=95	
+100872	Chancellor Leo		0	>=95	
+100873	Vice Gravity		0	>=95	
+100876	Admiral Pegasus		0	>=95	
+100878	Engineer Fenrir		0	>=95	
+100882	Cikas		0	>=95	
+100886	Technocrat Astra		0	>=95	
+100888	Engineer Ares		0	>=95	
+100890	Consul Comet		0	>=95	
+100892	Commander Apus		0	>=95	
+100895	Chief Pluto		0	>=95	
+100897	Consul Herschel		0	>=95	
+100899	gofy		0	>=95	
+100905	Estivi30		0	>=95	
+100907	Governor Deneb		0	>=95	
+100908	Lord Japetus		0	>=95	
+100912	Proconsul Antimatter		0	>=95	
+100914	AlbionCerdus		0	>=95	
+100918	Marshal Pluto		0	>=95	
+100920	Director Xanthus		0	>=95	
+100923	Proc		0	>=95	
+100925	Lord Sol		0	>=95	
+100926	Admiral Rigel		0	>=95	
+100930	Lord Tau		0	>=95	
+100931	Commodore Altair		0	>=95	
+100936	Engineer Horizon		0	>=95	
+100937	Grenthy		0	>=95	
+100940	Governor Mars		0	>=95	
+100944	Governor Nomad		0	>=95	
+100945	Chief Magellan		0	>=95	
+100947	Marshal Callisto		0	>=95	
+100949	Commodore Fireball		0	>=91	
+100950	Emperor Sirius		0	>=91	
