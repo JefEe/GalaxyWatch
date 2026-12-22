@@ -1,7 +1,7 @@
-name: Report
+name: OGame daily activity report
 on:
   workflow_run:
-    workflows: ["YOUR FETCH WORKFLOW NAME"]
+    workflows: ["OGame daily activity report"]
     types: [completed]
   workflow_dispatch:
 
