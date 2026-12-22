@@ -22,7 +22,7 @@ jobs:
       - run: npm install --no-save pg@8 fast-xml-parser@4
       - run: node src/report.cjs
         env:
-          DATABASE_URL: ${{ secrets.OGAME_DB_READ }}
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
           HOURS: 24
       - if: ${{ !cancelled() }}
         run: |
