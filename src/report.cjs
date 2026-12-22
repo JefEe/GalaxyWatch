@@ -2,7 +2,7 @@ const fs = require('fs');
 const { Client } = require('pg');
 const { XMLParser } = require('fast-xml-parser');
 
-const DEFAULT_HOURS = Number(process.env.HOURS || 24);
+const DEFAULT_HOURS = Number(process.env.HOURS || 48);
 
 const sql = `
 WITH bounds AS (
