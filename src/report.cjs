@@ -95,7 +95,8 @@ async function writeReport(u, rows) {
 
 async function main() {
   const universes = JSON.parse(fs.readFileSync('config/universes.json', 'utf8'))
-    .filter(u => u.enabled);
+    .filter(u => u.enabled && (!process.env.UNIVERSE || u.id === process.env.UNIVERSE))
+    .map(u => ({ ...u, hours: Number(process.env.HOURS_OVERRIDE) || u.hours }));
   const results = await queryAll(universes);
   fs.mkdirSync('output', { recursive: true });
 
